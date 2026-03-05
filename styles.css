@@ -1,0 +1,287 @@
+/* ========================= */
+/* RESET Y TIPOGRAFÍA */
+/* ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+  background: #0f0f0f;
+  color: #FFFF00;
+  overflow-x: hidden;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+.nav {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: rgba(15,15,15,0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Links desktop */
+.links {
+  display: flex;
+  align-items: center;
+}
+
+.links a {
+  margin-left: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: #00f0ff;
+}
+
+/* ========================= */
+/* CONTENEDOR PRINCIPAL */
+/* ========================= */
+main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px 40px; /* padding-top extra por nav fijo */
+}
+
+/* ========================= */
+/* PÁGINAS */
+/* ========================= */
+.page {
+  text-align: center;
+  max-width: 800px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeIn 0.6s ease forwards;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-top: 30px;
+}
+
+p {
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================= */
+/* GRID DE PROYECTOS */
+/* ========================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 3fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 30px auto 0;
+  padding: 0 10px;
+}
+
+.project-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.6s ease forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-height: 250px; /**/
+  
+}
+
+.project-card img {
+  width: 100%;
+  height: 70px;      /* Imagen más compacta */
+  object-fit: cover;   /* Evita que se deforme */
+  display: block;
+}
+
+.project-info {
+  padding: 10px;
+}
+
+.project-info h3 {
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+
+.project-info p {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.project-info a {
+  font-size: 0.9rem;
+}
+
+.project-info a:hover {
+  text-decoration: underline;
+}
+
+/* ========================= */
+/* GRID DE TECNOLOGÍAS */
+/* ========================= */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 1rem;
+  margin-top: 20px;
+}
+
+.tech-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.tech-card img {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+}
+
+.tech-card span {
+  font-weight: bold;
+  font-size: 0.80rem;
+}
+
+.tech-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ========================= */
+/* HAMBURGER BASE */
+/* ========================= */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  width: 30px;
+  height: 25px;
+  position: relative;
+  z-index: 1100;
+}
+
+.hamburger span {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: 0.3s ease;
+}
+
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 10px; }
+.hamburger span:nth-child(3) { top: 20px; }
+
+.hamburger.active span:nth-child(1) {
+  top: 10px;
+  transform: rotate(45deg);
+}
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) {
+  top: 10px;
+  transform: rotate(-45deg);
+}
+
+/* ========================= */
+/* MOBILE NAV */
+/* ========================= */
+@media (max-width: 768px) {
+
+  .nav { padding: 20px; }
+
+  .hamburger { display: flex; }
+
+  .links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100dvh;
+    width: 100%;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: right 0.4s ease;
+    z-index: 1050;
+  }
+
+  .links.active { right: 0; }
+
+  .links a {
+    margin: 20px 0;
+    font-size: 1.2rem;
+  }
+
+  /* MOBILE INICIO SECTION */
+  main {
+    flex-direction: column;
+    padding: 120px 20px 40px;
+  }
+
+  .page h1 { font-size: 2.2rem; }
+  .page h2 { font-size: 1.5rem; }
+  .page p { font-size: 0.9rem; }
+}
+
+/* ========================= */
+/* TABLET RESPONSIVE */
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+}
+
+/* ========================= */
+/* DESKTOP: ELIMINAR SCROLL */
+@media (min-width: 769px) {
+  body { overflow-y: hidden; }
+}
